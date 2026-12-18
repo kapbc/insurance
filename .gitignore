@@ -11,6 +11,11 @@ dist/
 venv/
 env/
 
+# Environment variables
+.env
+.env.*
+!.env.example
+
 # IDE / editor
 .idea/
 .vscode/
