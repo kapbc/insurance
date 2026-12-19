@@ -3,8 +3,8 @@ import { ApiError, request } from './client'
 import { connectionStore } from './connection'
 
 const DEMO_NICKNAMES: Record<string, string> = {
-  admin: '黑马-虎哥',
-  heima: '黑马-虎哥',
+  admin: 'kapcb',
+  heima: 'kapcb',
   huge: 'huge',
 }
 
