@@ -30,3 +30,4 @@ Thumbs.db
 node_modules/
 *.tsbuildinfo
 .vite/
+.openidea

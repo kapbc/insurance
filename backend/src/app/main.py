@@ -1,16 +1,35 @@
+from contextlib import asynccontextmanager
+
 import uvicorn
 from fastapi import FastAPI
 
 from app.core.config import settings
 from app.core.logging import configure_logging, get_logger
+from app.infra.database import close_database
 
 # 初始化日志系统
 configure_logging(settings.logging.level)
 logger = get_logger(__name__)
 
+
+# 生命周期管理（预留）
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info(f"[{settings.app.name}]应用启动中...")
+    from app.infra.database import check_database
+    try:
+        await check_database()
+        yield
+    finally:
+
+        logger.info(f"[{settings.app.name}]应用关闭中...")
+        await close_database()
+
+
 app = FastAPI(
     title=settings.app.name,
     debug=settings.app.debug,
+    lifespan=lifespan,
 )
 
 
