@@ -24,8 +24,8 @@ def configure_logging(level: str = "INFO") -> None:
         structlog.stdlib.PositionalArgumentsFormatter(),
         # stack_info=True 时附加调用栈
         structlog.processors.StackInfoRenderer(),
-        # 把 bytes 值解码成 str，必须放在渲染器之前
-        structlog.processors.UnicodeDecoder(),
+        # 渲染异常堆栈
+        structlog.processors.format_exc_info,
     ]
 
     # structlog 侧：最后一步把事件交给 ProcessorFormatter，由它统一渲染。

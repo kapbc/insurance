@@ -3,8 +3,8 @@ from pathlib import Path
 from pydantic import Field, computed_field, PostgresDsn
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# 以当前文件为基准，找向上2级的父目录，也就是项目的根目录
-APP_ROOT = Path(__file__).resolve().parents[2]
+# 以当前文件为基准：core -> app -> src -> backend，即后端项目根目录（.env 所在目录）
+APP_ROOT = Path(__file__).resolve().parents[3]
 
 
 class EnvSettings(BaseSettings):
@@ -16,7 +16,7 @@ class EnvSettings(BaseSettings):
     )
 
 
-class AppSettings(BaseSettings):
+class AppSettings(EnvSettings):
     """应用相关设置"""
     name: str = Field(alias="APP_NAME")
     host: str = Field(alias="APP_HOST", default="127.0.0.1")
